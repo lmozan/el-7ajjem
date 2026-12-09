@@ -1,0 +1,82 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réservations - Admin{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    {{ include('admin/_nav.html.twig') }}
+    <h1 class="h3 mb-4">Gestion des réservations</h1>
+
+    <form method="get" action="{{ path('admin_reservation_index') }}" class="row g-2 align-items-end mb-4">
+        <div class="col-12 col-sm-5 col-lg-3">
+            <label for="f-period" class="form-label">Période</label>
+            <select id="f-period" name="period" class="form-select">
+                {% for value, label in {upcoming: 'À venir', today: "Aujourd'hui", past: 'Passées', all: 'Toutes'} %}
+                    <option value="{{ value }}" {{ filters.period == value ? 'selected' }}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-12 col-sm-5 col-lg-3">
+            <label for="f-status" class="form-label">Statut</label>
+            <select id="f-status" name="status" class="form-select">
+                <option value="">Tous</option>
+                {% for status in statuses %}
+                    <option value="{{ status.value }}" {{ filters.status == status ? 'selected' }}>{{ status.label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-12 col-sm-2 col-lg-2">
+            <button class="btn btn-dark w-100">Filtrer</button>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Date</th>
+                    <th>Client</th>
+                    <th>Service</th>
+                    <th class="text-end">Prix</th>
+                    <th>Statut</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for reservation in reservations %}
+                <tr>
+                    <td class="text-nowrap">
+                        {{ reservation.startAt|date('d/m/Y') }}<br>
+                        <span class="text-muted small">{{ reservation.startAt|date('H:i') }} – {{ reservation.endAt|date('H:i') }}</span>
+                    </td>
+                    <td>
+                        <a href="{{ path('admin_client_show', {id: reservation.client.id}) }}">{{ reservation.client.fullName }}</a>
+                        {% if reservation.note %}<div class="small text-muted">« {{ reservation.note }} »</div>{% endif %}
+                    </td>
+                    <td>{{ reservation.service.name }}</td>
+                    <td class="text-end text-nowrap">{{ reservation.price|number_format(2, ',', ' ') }} €</td>
+                    <td><span class="badge text-bg-{{ reservation.status.badge }}">{{ reservation.status.label }}</span></td>
+                    <td class="text-end">
+                        <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+                        {# Un bouton par changement autorisé ; chacun = POST + jeton CSRF propre à la réservation #}
+                        {% for target in reservation.status.allowedTransitions|filter(t => t.value != 'completed' or reservation.startAt <= date()) %}
+                            <form method="post" action="{{ path('admin_reservation_status', {id: reservation.id}) }}"
+                                  {% if target.value == 'cancelled' %}onsubmit="return confirm('Annuler cette réservation ?');"{% endif %}>
+                                <input type="hidden" name="_token" value="{{ csrf_token('reservation-status-' ~ reservation.id) }}">
+                                <input type="hidden" name="status" value="{{ target.value }}">
+                                <input type="hidden" name="return_status" value="{{ filters.status ? filters.status.value }}">
+                                <input type="hidden" name="return_period" value="{{ filters.period }}">
+                                <button class="btn btn-sm {{ target.value == 'cancelled' ? 'btn-outline-danger' : 'btn-outline-dark' }} text-nowrap">{{ target.actionLabel }}</button>
+                            </form>
+                        {% endfor %}
+                        </div>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6" class="text-center text-muted py-4">Aucune réservation pour ces critères.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

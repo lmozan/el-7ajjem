@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ client.fullName }} - Admin{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    {{ include('admin/_nav.html.twig') }}
+    <a href="{{ path('admin_client_index') }}" class="btn btn-link px-0 mb-2">← Tous les clients</a>
+
+    <div class="row g-4">
+        <div class="col-12 col-lg-4">
+            <div class="card">
+                <div class="card-body">
+                    <h1 class="h4">{{ client.fullName }}</h1>
+                    {% if 'ROLE_ADMIN' in client.roles %}<span class="badge text-bg-dark mb-2">Administrateur</span>{% endif %}
+                    <dl class="mb-0">
+                        <dt>Email</dt><dd>{{ client.email }}</dd>
+                        <dt>Téléphone</dt><dd>{{ client.phone ?? '—' }}</dd>
+                        <dt>Inscrit le</dt><dd>{{ client.createdAt|date('d/m/Y') }}</dd>
+                    </dl>
+                </div>
+                {% if 'ROLE_ADMIN' not in client.roles %}
+                    <div class="card-footer bg-white">
+                        <form method="post" action="{{ path('admin_client_delete', {id: client.id}) }}"
+                              onsubmit="return confirm('Supprimer ce compte et toutes ses réservations ? Action irréversible.');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete-client-' ~ client.id) }}">
+                            <button class="btn btn-sm btn-outline-danger">Supprimer le compte</button>
+                        </form>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-8">
+            <h2 class="h5">Historique des réservations</h2>
+            <div class="list-group">
+                {% for reservation in reservations %}
+                    <div class="list-group-item d-flex flex-wrap justify-content-between gap-2">
+                        <span>{{ reservation.startAt|date('d/m/Y H:i') }} · {{ reservation.service.name }} · {{ reservation.price|number_format(2, ',', ' ') }} €</span>
+                        <span class="badge text-bg-{{ reservation.status.badge }} align-self-center">{{ reservation.status.label }}</span>
+                    </div>
+                {% else %}
+                    <p class="text-muted">Aucune réservation.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

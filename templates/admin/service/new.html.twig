@@ -4,6 +4,7 @@
 
 {% block body %}
 <div class="container py-4" style="max-width: 800px">
+    {{ include('admin/_nav.html.twig') }}
     <h1 class="h3 mb-4">Nouveau service</h1>
     {{ include('admin/service/_form.html.twig', {button_label: 'Créer'}) }}
 </div>

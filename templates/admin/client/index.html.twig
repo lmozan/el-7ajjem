@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Clients - Admin{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    {{ include('admin/_nav.html.twig') }}
+    <h1 class="h3 mb-4">Gestion des clients</h1>
+
+    <form method="get" action="{{ path('admin_client_index') }}" class="row g-2 mb-4" role="search">
+        <div class="col-12 col-sm-8 col-lg-5">
+            <label for="f-q" class="visually-hidden">Rechercher</label>
+            <input type="search" id="f-q" name="q" value="{{ q }}" maxlength="100" class="form-control" placeholder="Nom, prénom ou email">
+        </div>
+        <div class="col-12 col-sm-4 col-lg-2"><button class="btn btn-dark w-100">Rechercher</button></div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr><th>Nom</th><th>Email</th><th>Téléphone</th><th class="text-end">Réservations</th><th>Inscrit le</th><th></th></tr>
+            </thead>
+            <tbody>
+            {% for user in users %}
+                <tr>
+                    <td>
+                        {{ user.fullName }}
+                        {% if 'ROLE_ADMIN' in user.roles %}<span class="badge text-bg-dark">Admin</span>{% endif %}
+                    </td>
+                    <td>{{ user.email }}</td>
+                    <td class="text-nowrap">{{ user.phone ?? '—' }}</td>
+                    <td class="text-end">{{ user.reservations|length }}</td>
+                    <td>{{ user.createdAt|date('d/m/Y') }}</td>
+                    <td class="text-end"><a href="{{ path('admin_client_show', {id: user.id}) }}" class="btn btn-sm btn-outline-secondary">Fiche</a></td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6" class="text-center text-muted py-4">Aucun compte trouvé.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

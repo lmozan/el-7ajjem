@@ -25,7 +25,7 @@
                         <li class="nav-item"><a class="nav-link" href="{{ path('app_home') }}">Accueil</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ path('catalog_index') }}">Services</a></li>
                         {% if is_granted('ROLE_ADMIN') %}
-                            <li class="nav-item"><a class="nav-link" href="{{ path('admin_service_index') }}">Admin · Services</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ path('admin_dashboard') }}">Admin</a></li>
                         {% endif %}
                         {% if is_granted('ROLE_USER') %}
                             <li class="nav-item"><a class="nav-link" href="{{ path('reservation_index') }}">Mes réservations</a></li>

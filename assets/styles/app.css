@@ -1,1 +1,107 @@
 /* Styles personnalisés du Barbershop */
+
+.nav-pills .nav-link.active {
+    background-color: #212529;
+}
+.nav-pills .nav-link {
+    color: #212529;
+}
+
+/* ---------- Tableau de bord : tuiles ---------- */
+.stat-tile .stat-label {
+    color: #666666;
+    font-size: .875rem;
+}
+.stat-tile .stat-value {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+/* ---------- Graphiques en barres (HTML/CSS, sans librairie) ---------- */
+.viz {
+    --surface-1: #ffffff;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --grid: #e6e6e6;
+    --series-1: #257de0; /* une seule série par graphique -> pas de légende */
+}
+.viz-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;                 /* espace de 2px entre barres voisines */
+    height: 180px;
+    border-bottom: 1px solid var(--grid);
+    position: relative;
+}
+.viz-bar-slot {
+    flex: 1 1 0;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+    outline: none;
+    cursor: default;
+}
+.viz-bar {
+    width: 100%;
+    max-width: 24px;          /* barres fines : jamais plus de 24px */
+    background: var(--series-1);
+    border-radius: 4px 4px 0 0; /* bout arrondi, base carrée */
+    min-height: 0;
+}
+.viz-bar-slot.is-today .viz-bar {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 1px;
+}
+.viz-bar-slot.is-future .viz-bar {
+    opacity: .45;
+}
+/* Infobulle au survol / au focus clavier */
+.viz-bar-slot .viz-tip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text-primary);
+    color: var(--surface-1);
+    font-size: .75rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    z-index: 2;
+    pointer-events: none;
+}
+.viz-bar-slot:hover .viz-tip,
+.viz-bar-slot:focus .viz-tip {
+    display: block;
+}
+.viz-bar-slot:hover .viz-bar,
+.viz-bar-slot:focus .viz-bar {
+    filter: brightness(.85);
+}
+.viz-axis {
+    display: flex;
+    gap: 2px;
+    color: var(--text-secondary);
+    font-size: .7rem;
+    margin-top: 4px;
+}
+.viz-axis span {
+    flex: 1 1 0;
+    text-align: center;
+    overflow: visible;
+    white-space: nowrap;
+}
+.viz-hbar-track {
+    height: 8px;
+    background: var(--grid);
+    border-radius: 4px;
+}
+.viz-hbar {
+    height: 8px;
+    background: var(--series-1);
+    border-radius: 4px;
+}
