@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - {{ shop_name }}{% endblock %}
+
+{% block body %}
+    <section class="bg-light py-5">
+        <div class="container text-center">
+            <h1 class="display-5 fw-bold">Bienvenue chez {{ shop_name }}</h1>
+            <p class="lead">Réservez votre coupe, barbe ou soin en quelques clics.</p>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <div class="row g-4">
+            <div class="col-12 col-md-4">
+                <div class="card h-100"><div class="card-body">
+                    <h2 class="h5">Nos services</h2>
+                    <p class="mb-0">Coupe, taille de barbe, rasage traditionnel...</p>
+                </div></div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="card h-100"><div class="card-body">
+                    <h2 class="h5">Nos barbiers</h2>
+                    <p class="mb-0">Choisissez votre coiffeur préféré.</p>
+                </div></div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="card h-100"><div class="card-body">
+                    <h2 class="h5">Réservation en ligne</h2>
+                    <p class="mb-0">Choisissez votre créneau, on s'occupe du reste.</p>
+                </div></div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
