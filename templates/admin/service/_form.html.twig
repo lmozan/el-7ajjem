@@ -1,0 +1,24 @@
+{# form_start détecte le champ fichier et ajoute enctype="multipart/form-data" ; form_end ajoute le jeton CSRF #}
+{{ form_start(form) }}
+    {{ form_errors(form) }}
+    <div class="row">
+        <div class="col-12 col-md-8">{{ form_row(form.name) }}</div>
+        <div class="col-12 col-md-4">{{ form_row(form.category) }}</div>
+    </div>
+    {{ form_row(form.description) }}
+    <div class="row">
+        <div class="col-12 col-sm-6">{{ form_row(form.price) }}</div>
+        <div class="col-12 col-sm-6">{{ form_row(form.duration) }}</div>
+    </div>
+    {% if service.imageFilename %}
+        <div class="mb-2">
+            <img src="{{ path('media_service_image', {filename: service.imageFilename}) }}" alt="Image actuelle"
+                 width="120" class="rounded">
+        </div>
+    {% endif %}
+    {{ form_row(form.imageFile) }}
+    {{ form_row(form.active) }}
+
+    <button class="btn btn-dark">{{ button_label|default('Enregistrer') }}</button>
+    <a href="{{ path('admin_service_index') }}" class="btn btn-link">Retour à la liste</a>
+{{ form_end(form) }}

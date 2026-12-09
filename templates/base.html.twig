@@ -23,6 +23,9 @@
                 <div class="collapse navbar-collapse" id="mainNav">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item"><a class="nav-link" href="{{ path('app_home') }}">Accueil</a></li>
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <li class="nav-item"><a class="nav-link" href="{{ path('admin_service_index') }}">Admin · Services</a></li>
+                        {% endif %}
                         {% if is_granted('ROLE_USER') %}
                             <li class="nav-item"><a class="nav-link" href="{{ path('app_account') }}">Mon compte</a></li>
                             <li class="nav-item">

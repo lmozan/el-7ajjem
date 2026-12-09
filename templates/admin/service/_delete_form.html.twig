@@ -1,0 +1,6 @@
+{# Suppression : formulaire POST + jeton CSRF propre à ce service (jamais un simple lien GET) #}
+<form method="post" action="{{ path('admin_service_delete', {id: service.id}) }}" class="d-inline"
+      onsubmit="return confirm('Supprimer définitivement ce service ?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete-service-' ~ service.id) }}">
+    <button class="btn {{ small|default(false) ? 'btn-sm' : '' }} btn-outline-danger">Supprimer</button>
+</form>

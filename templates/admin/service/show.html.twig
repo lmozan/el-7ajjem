@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ service.name }} - Admin{% endblock %}
+
+{% block body %}
+<div class="container py-4" style="max-width: 800px">
+    <h1 class="h3 mb-4">{{ service.name }}</h1>
+
+    <div class="card">
+        {% if service.imageFilename %}
+            <img src="{{ path('media_service_image', {filename: service.imageFilename}) }}" alt="{{ service.name }}"
+                 class="card-img-top object-fit-cover" style="max-height: 320px">
+        {% endif %}
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Catégorie</dt><dd class="col-sm-8">{{ service.category.label }}</dd>
+                <dt class="col-sm-4">Prix</dt><dd class="col-sm-8">{{ service.price|number_format(2, ',', ' ') }} €</dd>
+                <dt class="col-sm-4">Durée</dt><dd class="col-sm-8">{{ service.duration }} min</dd>
+                <dt class="col-sm-4">Statut</dt><dd class="col-sm-8">{{ service.active ? 'Actif' : 'Inactif' }}</dd>
+                {# nl2br s'applique APRÈS l'échappement (filtre e) : les sauts de ligne deviennent <br>, le HTML saisi reste neutralisé #}
+                <dt class="col-sm-4">Description</dt><dd class="col-sm-8">{{ service.description|e|nl2br }}</dd>
+                <dt class="col-sm-4">Créé le</dt><dd class="col-sm-8">{{ service.createdAt|date('d/m/Y H:i') }}</dd>
+                {% if service.updatedAt %}
+                    <dt class="col-sm-4">Modifié le</dt><dd class="col-sm-8">{{ service.updatedAt|date('d/m/Y H:i') }}</dd>
+                {% endif %}
+            </dl>
+        </div>
+    </div>
+
+    <div class="mt-3 d-flex flex-wrap gap-2">
+        <a href="{{ path('admin_service_index') }}" class="btn btn-link">Retour à la liste</a>
+        <a href="{{ path('admin_service_edit', {id: service.id}) }}" class="btn btn-outline-primary">Modifier</a>
+        {{ include('admin/service/_delete_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}
