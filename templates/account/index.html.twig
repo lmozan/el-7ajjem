@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon compte - Barbershop{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <h1 class="h3 mb-4">Mon compte</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Nom</dt>
+                <dd class="col-sm-8">{{ user.fullName }}</dd>
+
+                <dt class="col-sm-4">Email</dt>
+                <dd class="col-sm-8">{{ user.email }}</dd>
+
+                <dt class="col-sm-4">Téléphone</dt>
+                <dd class="col-sm-8">{{ user.phone ?? '—' }}</dd>
+
+                <dt class="col-sm-4">Membre depuis</dt>
+                <dd class="col-sm-8">{{ user.createdAt|date('d/m/Y') }}</dd>
+            </dl>
+        </div>
+    </div>
+</div>
+{% endblock %}

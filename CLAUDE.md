@@ -8,7 +8,7 @@ Projet pour le module "développement des applications sécurisées". Applicatio
 
 ## Équipe
 
-- Nombre de personnes : **[À COMPLÉTER : 1, 2, 3 ou 4]**
+- Nombre de personnes : **1** → 2 entités CRUD minimum : **Service** et **Reservation**
 - Nombre d'entités CRUD minimum requis (hors entité User) :
   - 1 personne → 2 entités
   - 2 personnes → 4 entités
