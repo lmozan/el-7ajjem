@@ -5,6 +5,8 @@ namespace App\Entity;
 use App\Enum\ServiceCategory;
 use App\Repository\ServiceRepository;
 use Doctrine\DBAL\Types\Types;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -60,8 +62,13 @@ class Service
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $updatedAt = null;
 
+    /** @var Collection<int, Reservation> */
+    #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'service')]
+    private Collection $reservations;
+
     public function __construct()
     {
+        $this->reservations = new ArrayCollection();
         $this->createdAt = new \DateTimeImmutable();
     }
 
@@ -158,6 +165,12 @@ class Service
         $this->active = $active;
 
         return $this;
+    }
+
+    /** @return Collection<int, Reservation> */
+    public function getReservations(): Collection
+    {
+        return $this->reservations;
     }
 
     public function getCreatedAt(): ?\DateTimeImmutable

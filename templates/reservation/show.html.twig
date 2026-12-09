@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réservation du {{ reservation.startAt|date('d/m/Y') }} - Barbershop{% endblock %}
+
+{% block body %}
+<div class="container py-4" style="max-width: 700px">
+    <a href="{{ path('reservation_index') }}" class="btn btn-link px-0 mb-3">← Mes réservations</a>
+    <div class="card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <h1 class="h4 mb-0">{{ reservation.service.name }}</h1>
+                <span class="badge text-bg-{{ reservation.status.badge }}">{{ reservation.status.label }}</span>
+            </div>
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Date</dt><dd class="col-sm-8">{{ reservation.startAt|date('d/m/Y') }}</dd>
+                <dt class="col-sm-4">Horaire</dt><dd class="col-sm-8">{{ reservation.startAt|date('H:i') }} – {{ reservation.endAt|date('H:i') }}</dd>
+                <dt class="col-sm-4">Prix</dt><dd class="col-sm-8">{{ reservation.price|number_format(2, ',', ' ') }} €</dd>
+                <dt class="col-sm-4">Remarque</dt><dd class="col-sm-8">{{ reservation.note ?? '—' }}</dd>
+                <dt class="col-sm-4">Réservé le</dt><dd class="col-sm-8">{{ reservation.createdAt|date('d/m/Y H:i') }}</dd>
+            </dl>
+        </div>
+        <div class="card-footer bg-white">
+            {{ include('reservation/_cancel_form.html.twig') }}
+        </div>
+    </div>
+</div>
+{% endblock %}

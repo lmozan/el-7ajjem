@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\UserRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -57,8 +59,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
 
+    /** @var Collection<int, Reservation> */
+    #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'client')]
+    private Collection $reservations;
+
     public function __construct()
     {
+        $this->reservations = new ArrayCollection();
         $this->createdAt = new \DateTimeImmutable();
     }
 
@@ -165,6 +172,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->phone = null !== $phone && '' !== trim($phone) ? trim($phone) : null;
 
         return $this;
+    }
+
+    /** @return Collection<int, Reservation> */
+    public function getReservations(): Collection
+    {
+        return $this->reservations;
     }
 
     public function getCreatedAt(): ?\DateTimeImmutable

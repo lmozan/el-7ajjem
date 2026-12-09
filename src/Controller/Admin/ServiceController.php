@@ -4,6 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\Service;
 use App\Form\ServiceType;
+use App\Repository\ReservationRepository;
 use App\Repository\ServiceRepository;
 use App\Service\ImageUploader;
 use Doctrine\ORM\EntityManagerInterface;
@@ -101,11 +102,18 @@ final class ServiceController extends AbstractController
     }
 
     #[Route('/{id}/delete', name: 'admin_service_delete', requirements: ['id' => Requirement::DIGITS], methods: ['POST'])]
-    public function delete(Request $request, Service $service): Response
+    public function delete(Request $request, Service $service, ReservationRepository $reservationRepository): Response
     {
         // Suppression = action sensible : POST uniquement + jeton CSRF propre à ce service
         if (!$this->isCsrfTokenValid('delete-service-'.$service->getId(), $request->getPayload()->getString('_token'))) {
             $this->addFlash('danger', 'Jeton de sécurité invalide, suppression annulée.');
+
+            return $this->redirectToRoute('admin_service_index', [], Response::HTTP_SEE_OTHER);
+        }
+
+        // Un service déjà réservé est conservé pour l'historique : on le désactive à la place
+        if ($reservationRepository->countForService((int) $service->getId()) > 0) {
+            $this->addFlash('warning', 'Ce service a déjà des réservations : il ne peut pas être supprimé. Décochez « Service proposé aux clients » pour le masquer.');
 
             return $this->redirectToRoute('admin_service_index', [], Response::HTTP_SEE_OTHER);
         }

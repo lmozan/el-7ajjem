@@ -7,6 +7,10 @@
         <div class="container text-center">
             <h1 class="display-5 fw-bold">Bienvenue chez {{ shop_name }}</h1>
             <p class="lead">Réservez votre coupe, barbe ou soin en quelques clics.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <a href="{{ path('catalog_index') }}" class="btn btn-outline-dark btn-lg">Voir les services</a>
+                <a href="{{ path('reservation_new') }}" class="btn btn-dark btn-lg">Prendre rendez-vous</a>
+            </div>
         </div>
     </section>
 

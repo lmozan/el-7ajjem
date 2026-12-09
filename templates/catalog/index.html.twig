@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nos services - Barbershop{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <h1 class="h3 mb-4">Nos services</h1>
+
+    {# Filtres en GET : simple lecture, aucun changement de données -> pas besoin de jeton CSRF #}
+    <form method="get" action="{{ path('catalog_index') }}" class="row g-2 align-items-end mb-4">
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label for="f-category" class="form-label">Catégorie</label>
+            <select id="f-category" name="category" class="form-select">
+                <option value="">Toutes</option>
+                {% for category in categories %}
+                    <option value="{{ category.value }}" {{ filters.category == category ? 'selected' }}>{{ category.label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-6 col-lg-3">
+            <label for="f-price" class="form-label">Prix max (€)</label>
+            <input type="number" id="f-price" name="max_price" min="0" step="1" class="form-control" value="{{ filters.max_price }}">
+        </div>
+        <div class="col-6 col-lg-3">
+            <label for="f-duration" class="form-label">Durée max (min)</label>
+            <input type="number" id="f-duration" name="max_duration" min="5" max="480" step="5" class="form-control" value="{{ filters.max_duration }}">
+        </div>
+        <div class="col-12 col-lg-3 d-flex gap-2">
+            <button class="btn btn-dark flex-grow-1">Filtrer</button>
+            <a href="{{ path('catalog_index') }}" class="btn btn-outline-secondary">Effacer</a>
+        </div>
+    </form>
+
+    <div class="row g-4">
+        {% for service in services %}
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    {% if service.imageFilename %}
+                        <img src="{{ path('media_service_image', {filename: service.imageFilename}) }}" alt="{{ service.name }}"
+                             class="card-img-top object-fit-cover" style="height: 180px">
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge text-bg-light align-self-start mb-2">{{ service.category.label }}</span>
+                        <h2 class="h5">{{ service.name }}</h2>
+                        <p class="text-muted small flex-grow-1">{{ service.description|length > 110 ? service.description|slice(0, 110) ~ '…' : service.description }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold">{{ service.price|number_format(2, ',', ' ') }} €</span>
+                            <span class="text-muted small">{{ service.duration }} min</span>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-0 pb-3 d-flex gap-2">
+                        <a href="{{ path('catalog_show', {id: service.id}) }}" class="btn btn-outline-dark btn-sm flex-grow-1">Détails</a>
+                        <a href="{{ path('reservation_new', {service: service.id}) }}" class="btn btn-dark btn-sm flex-grow-1">Réserver</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p class="text-muted">Aucun service ne correspond à ces critères.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

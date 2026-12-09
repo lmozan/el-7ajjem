@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réserver - Barbershop{% endblock %}
+
+{% block body %}
+<div class="container py-4" style="max-width: 900px">
+    <h1 class="h3 mb-4">Prendre rendez-vous</h1>
+
+    {# ÉTAPE 1 : choix du service et du jour (GET, ne modifie rien) #}
+    <form method="get" action="{{ path('reservation_new') }}" class="card card-body mb-4">
+        <h2 class="h6 text-uppercase text-muted">1. Service et jour</h2>
+        <div class="row g-2 align-items-end">
+            <div class="col-12 col-md-6">
+                <label for="b-service" class="form-label">Service</label>
+                <select id="b-service" name="service" class="form-select" required>
+                    <option value="">Choisir un service</option>
+                    {% for service in services %}
+                        <option value="{{ service.id }}" {{ selected_service and selected_service.id == service.id ? 'selected' }}>
+                            {{ service.name }} — {{ service.price|number_format(2, ',', ' ') }} € · {{ service.duration }} min
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-12 col-sm-7 col-md-4">
+                <label for="b-date" class="form-label">Jour</label>
+                <input type="date" id="b-date" name="date" class="form-control" required
+                       min="{{ min_day|date('Y-m-d') }}" max="{{ max_day|date('Y-m-d') }}"
+                       value="{{ selected_day ? selected_day|date('Y-m-d') }}">
+            </div>
+            <div class="col-12 col-sm-5 col-md-2">
+                <button class="btn btn-outline-dark w-100">Voir les créneaux</button>
+            </div>
+        </div>
+        <p class="form-text mb-0">Ouvert du lundi au samedi, de 9h à 19h. Réservation au moins 1 h à l'avance.</p>
+    </form>
+
+    {# ÉTAPE 2 : choix du créneau (POST + jeton CSRF ; tout est revérifié côté serveur) #}
+    {% if selected_service and selected_day %}
+        <form method="post" action="{{ path('reservation_new') }}" class="card card-body">
+            <h2 class="h6 text-uppercase text-muted">2. Créneau du {{ selected_day|date('d/m/Y') }}</h2>
+
+            {% if slots is empty %}
+                <p class="text-muted mb-0">
+                    {{ is_open_day ? 'Plus aucun créneau libre ce jour-là pour ce service.' : 'Le salon est fermé ce jour-là (ou la date est hors période de réservation).' }}
+                    Essayez un autre jour.
+                </p>
+            {% else %}
+                <input type="hidden" name="service" value="{{ selected_service.id }}">
+                <input type="hidden" name="date" value="{{ selected_day|date('Y-m-d') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('book-reservation') }}">
+
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    {% for slot in slots %}
+                        {% set id = 'slot-' ~ slot|date('Hi') %}
+                        <input type="radio" class="btn-check" name="time" id="{{ id }}" value="{{ slot|date('H:i') }}" required>
+                        <label class="btn btn-outline-dark" for="{{ id }}">{{ slot|date('H:i') }}</label>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="b-note" class="form-label">Remarque (optionnel)</label>
+                    <textarea id="b-note" name="note" class="form-control" rows="2" maxlength="500"
+                              placeholder="Ex. : dégradé bas, barbe courte..."></textarea>
+                </div>
+
+                <button class="btn btn-dark">Confirmer la réservation de « {{ selected_service.name }} »</button>
+            {% endif %}
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

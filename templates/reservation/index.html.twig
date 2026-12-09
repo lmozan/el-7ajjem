@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes réservations - Barbershop{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <h1 class="h3 mb-0">Mes réservations</h1>
+        <a href="{{ path('reservation_new') }}" class="btn btn-dark">+ Nouvelle réservation</a>
+    </div>
+
+    {% if reservations is empty %}
+        <p class="text-muted">Vous n'avez pas encore de réservation. <a href="{{ path('catalog_index') }}">Découvrir nos services</a></p>
+    {% else %}
+        <div class="list-group">
+            {% for reservation in reservations %}
+                <div class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                        <div class="fw-semibold">
+                            {{ reservation.startAt|date('d/m/Y') }} à {{ reservation.startAt|date('H:i') }}
+                            · {{ reservation.service.name }}
+                        </div>
+                        <div class="small text-muted">
+                            {{ reservation.price|number_format(2, ',', ' ') }} € · jusqu'à {{ reservation.endAt|date('H:i') }}
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge text-bg-{{ reservation.status.badge }}">{{ reservation.status.label }}</span>
+                        <a href="{{ path('reservation_show', {id: reservation.id}) }}" class="btn btn-sm btn-outline-secondary">Détails</a>
+                        {{ include('reservation/_cancel_form.html.twig') }}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <p class="form-text mt-3">Annulation possible jusqu'à 2 h avant le rendez-vous.</p>
+    {% endif %}
+</div>
+{% endblock %}

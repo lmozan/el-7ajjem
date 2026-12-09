@@ -1,0 +1,8 @@
+{# Annulation : POST + jeton CSRF propre à la réservation ; le bouton n'apparaît que si le voter l'autorise #}
+{% if is_granted('RESERVATION_CANCEL', reservation) %}
+    <form method="post" action="{{ path('reservation_cancel', {id: reservation.id}) }}" class="d-inline"
+          onsubmit="return confirm('Annuler cette réservation ?');">
+        <input type="hidden" name="_token" value="{{ csrf_token('cancel-reservation-' ~ reservation.id) }}">
+        <button class="btn btn-sm btn-outline-danger">Annuler</button>
+    </form>
+{% endif %}
