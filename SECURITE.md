@@ -52,7 +52,8 @@ Démo : connecté en client A, ouvrir `/compte/reservations/{id d'une réservati
 | Protection | Où |
 |---|---|
 | Type MIME **réel** vérifié (lecture du contenu, pas l'extension) : JPG / PNG / WEBP uniquement | `src/Form/ServiceType.php` (contrainte `Image`) |
-| Taille max 2 Mo, dimensions max 4000 px | idem |
+| Taille max 10 Mo, dimensions max 5000 px (limites PHP alignées dans `public/.user.ini`) | idem |
+| Image **ré-encodée** par GD (WEBP) et réduite à 1600 px (512 px pour une photo de profil) : le fichier d'origine n'est jamais gardé, donc tout contenu caché et les métadonnées EXIF/GPS disparaissent | `src/Service/ImageUploader.php` |
 | Fichier **renommé** avec un UUID aléatoire, extension choisie d'après le vrai type | `src/Service/ImageUploader.php` |
 | Stockage **hors de `public/`** (`uploads/services/`) : impossible d'exécuter un fichier envoyé | `config/services.yaml` |
 | Images servies par un contrôleur qui n'accepte que le format `uuid.(jpg\|png\|webp)` (pas de `../`), avec `X-Content-Type-Options: nosniff` | `src/Controller/MediaController.php` |

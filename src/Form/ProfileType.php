@@ -31,16 +31,16 @@ class ProfileType extends AbstractType
                 'constraints' => [
                     // Vérifie le VRAI contenu du fichier, pas son extension
                     new Image(
-                        maxSize: '2M',
+                        maxSize: '10M',
                         mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
                         mimeTypesMessage: 'Formats acceptés : JPG, PNG ou WEBP.',
                         maxSizeMessage: "L'image ne doit pas dépasser {{ limit }} {{ suffix }}.",
-                        maxWidth: 4000,
-                        maxHeight: 4000,
+                        maxWidth: 5000,
+                        maxHeight: 5000,
                     ),
                 ],
                 'attr' => ['accept' => 'image/jpeg,image/png,image/webp'],
-                'help' => 'JPG, PNG ou WEBP, 2 Mo maximum. Laisser vide pour garder la photo actuelle.',
+                'help' => 'JPG, PNG ou WEBP, 10 Mo maximum (image réduite automatiquement). Laisser vide pour garder la photo actuelle.',
             ])
         ;
     }

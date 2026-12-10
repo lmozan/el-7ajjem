@@ -32,5 +32,7 @@ services:
         class: App\Service\ImageUploader
         arguments:
             $targetDirectory: '%app.avatar_images_dir%'
+            # Une photo de profil n'a pas besoin d'être grande
+            $maxDimension: 512
 
     App\Service\ImageUploader $avatarUploader: '@app.avatar_uploader'

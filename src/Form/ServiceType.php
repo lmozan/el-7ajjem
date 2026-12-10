@@ -24,12 +24,12 @@ class ServiceType extends AbstractType
         $imageConstraints = [
             // Image vérifie le VRAI type du fichier (son contenu), pas l'extension
             new Image(
-                maxSize: '2M',
+                maxSize: '10M',
                 mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
                 mimeTypesMessage: 'Formats acceptés : JPG, PNG ou WEBP.',
                 maxSizeMessage: "L'image ne doit pas dépasser {{ limit }} {{ suffix }}.",
-                maxWidth: 4000,
-                maxHeight: 4000,
+                maxWidth: 5000,
+                maxHeight: 5000,
             ),
         ];
         if ($options['require_image']) {
@@ -64,7 +64,7 @@ class ServiceType extends AbstractType
                 'required' => $options['require_image'],
                 'constraints' => $imageConstraints,
                 'attr' => ['accept' => 'image/jpeg,image/png,image/webp'],
-                'help' => 'JPG, PNG ou WEBP, 2 Mo maximum.',
+                'help' => 'JPG, PNG ou WEBP, 10 Mo maximum (image réduite automatiquement).',
             ])
             ->add('active', CheckboxType::class, [
                 'label' => 'Service proposé aux clients',
