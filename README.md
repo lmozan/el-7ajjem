@@ -3,6 +3,7 @@
 Application Symfony 7 de réservation pour un salon de barbier, avec un espace client et un espace administrateur.
 Projet du module « Développement des applications sécurisées ».
 Les protections de sécurité sont détaillées dans [SECURITE.md](SECURITE.md).
+Mise en ligne pas à pas sur AlwaysData : [DEPLOIEMENT.md](DEPLOIEMENT.md) · Scénario de démo : [DEMO.md](DEMO.md).
 
 ## Fonctionnalités
 
@@ -64,14 +65,12 @@ APP_SECRET=une_autre_longue_chaine_aleatoire
 DATABASE_URL="mysql://utilisateur:motdepasse@hote:3306/barbershop?serverVersion=8.0&charset=utf8mb4"
 ```
 
-Puis :
+Ajoutez aussi `TRUSTED_HOSTS='^votre-domaine\.fr$'` (seuls ces noms de domaine sont acceptés).
+
+Puis lancez le script de déploiement, qui fait tout dans l'ordre (git pull, `composer install --no-dev`, compression des données intl, importmap, migrations, `asset-map:compile`, cache) :
 
 ```bash
-composer install --no-dev --optimize-autoloader
-php bin/console importmap:install
-php bin/console doctrine:migrations:migrate --no-interaction
-php bin/console asset-map:compile          # copie les CSS/JS versionnés dans public/assets
-php bin/console cache:clear
+bash bin/deploy.sh
 ```
 
 Points importants :

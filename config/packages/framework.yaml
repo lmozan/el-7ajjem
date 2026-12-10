@@ -21,3 +21,11 @@ when@test:
         test: true
         session:
             storage_factory_id: session.storage.factory.mock_file
+
+when@prod:
+    framework:
+        # Protection contre l'attaque "Host header" : seuls les noms de domaine
+        # listés sont acceptés (ex. '^barbershop\.alwaysdata\.net$'), voir DEPLOIEMENT.md
+        trusted_hosts: '%env(TRUSTED_HOSTS)%'
+        # Le proxy HTTPS de l'hébergeur : nécessaire pour que Symfony sache que la
+        # requête est en HTTPS (cookie "Secure", en-tête HSTS). Valeur : SYMFONY_TRUSTED_PROXIES
