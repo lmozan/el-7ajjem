@@ -5,6 +5,7 @@ namespace App\Controller\Admin;
 use App\Entity\User;
 use App\Repository\ReservationRepository;
 use App\Repository\UserRepository;
+use App\Service\ImageUploader;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -41,7 +42,7 @@ final class ClientController extends AbstractController
     }
 
     #[Route('/{id}/delete', name: 'admin_client_delete', requirements: ['id' => Requirement::DIGITS], methods: ['POST'])]
-    public function delete(Request $request, User $user, EntityManagerInterface $entityManager): Response
+    public function delete(Request $request, User $user, EntityManagerInterface $entityManager, ImageUploader $avatarUploader): Response
     {
         if (!$this->isCsrfTokenValid('delete-client-'.$user->getId(), $request->getPayload()->getString('_token'))) {
             $this->addFlash('danger', 'Jeton de sécurité invalide, suppression annulée.');
@@ -57,9 +58,12 @@ final class ClientController extends AbstractController
         }
 
         $name = $user->getFullName();
+        $avatar = $user->getAvatarFilename();
         // Ses réservations sont supprimées aussi (ON DELETE CASCADE)
         $entityManager->remove($user);
         $entityManager->flush();
+        // Puis sa photo de profil sur le disque
+        $avatarUploader->remove($avatar);
 
         $this->addFlash('success', sprintf('Le compte de %s a été supprimé.', $name));
 

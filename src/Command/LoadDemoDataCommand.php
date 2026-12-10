@@ -35,12 +35,12 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 final class LoadDemoDataCommand extends Command
 {
     private const SERVICES = [
-        ['Coupe classique', ServiceCategory::Coupe, '25.00', 30, "Coupe aux ciseaux et à la tondeuse, shampoing et coiffage inclus.\nIdéale pour un entretien régulier."],
-        ['Dégradé américain', ServiceCategory::Coupe, '30.00', 45, "Dégradé net à la tondeuse, contours au rasoir.\nFinition à la cire ou à la pommade."],
-        ['Taille de barbe', ServiceCategory::Barbe, '15.00', 30, "Mise en forme de la barbe à la tondeuse et aux ciseaux, contours nets.\nHuile à barbe offerte."],
-        ['Rasage traditionnel', ServiceCategory::Barbe, '25.00', 45, "Rasage au coupe-chou avec serviettes chaudes, mousse et baume apaisant."],
-        ['Soin du visage', ServiceCategory::Soin, '35.00', 45, "Nettoyage, gommage et masque hydratant adaptés à la peau masculine."],
-        ['Forfait coupe + barbe', ServiceCategory::Forfait, '38.00', 60, "Coupe classique et taille de barbe réunies, à prix réduit."],
+        ['Coupe Signature Prestige', ServiceCategory::Coupe, '25.00', 30, "Coupe sur mesure aux ciseaux et à la tondeuse, shampoing aux huiles essentielles et coiffage final.\nL'élégance intemporelle, ajustée à votre style."],
+        ['Dégradé Royal', ServiceCategory::Coupe, '30.00', 45, "Dégradé millimétré à la tondeuse, contours sculptés au rasoir.\nFinition à la pommade premium."],
+        ['Barbe Impériale', ServiceCategory::Barbe, '15.00', 30, "Sculpture de la barbe aux ciseaux et à la tondeuse, lignes nettes.\nHuile à barbe au bois de santal offerte."],
+        ['Rasage du Gentleman', ServiceCategory::Barbe, '25.00', 45, "Rasage au coupe-chou, serviettes chaudes, mousse onctueuse et baume apaisant.\nLe rituel des grands salons d'antan."],
+        ['Rituel Visage Élixir Doré', ServiceCategory::Soin, '35.00', 45, "Nettoyage profond, gommage et masque hydratant aux extraits précieux, pensés pour la peau masculine."],
+        ["L'Expérience Couronne", ServiceCategory::Forfait, '38.00', 60, "La Coupe Signature et la Barbe Impériale réunies en un seul rendez-vous, à tarif privilégié."],
     ];
 
     private const CLIENTS = [

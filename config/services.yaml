@@ -9,6 +9,8 @@
 parameters:
     # Images des services : stockées HORS de public/ (jamais exécutables ni accessibles directement)
     app.service_images_dir: '%kernel.project_dir%/uploads/services'
+    # Photos de profil des clients : même règles, dossier séparé, jamais publiques
+    app.avatar_images_dir: '%kernel.project_dir%/uploads/avatars'
 
 services:
     # default configuration for services in *this* file
@@ -23,3 +25,12 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+    # Deuxième "uploader" pour les photos de profil (même classe, autre dossier).
+    # Il est injecté quand un argument s'appelle $avatarUploader.
+    app.avatar_uploader:
+        class: App\Service\ImageUploader
+        arguments:
+            $targetDirectory: '%app.avatar_images_dir%'
+
+    App\Service\ImageUploader $avatarUploader: '@app.avatar_uploader'

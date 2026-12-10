@@ -1,0 +1,8 @@
+{# Photo de profil ronde, ou les initiales si pas de photo.
+   Paramètres : u (User), size ('sm' | 'md' | 'lg') #}
+{% set size = size|default('md') %}
+{% if u.avatarFilename %}
+    <img src="{{ path('media_avatar', {filename: u.avatarFilename}) }}" alt="Photo de {{ u.fullName }}" class="avatar avatar-{{ size }}">
+{% else %}
+    <span class="avatar avatar-{{ size }} avatar-initials" aria-hidden="true">{{ u.initials }}</span>
+{% endif %}

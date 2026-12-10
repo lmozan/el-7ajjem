@@ -32,7 +32,7 @@
                         {% endif %}
                         {% if is_granted('ROLE_USER') %}
                             <li class="nav-item"><a class="nav-link" href="{{ path('reservation_index') }}">Mes réservations</a></li>
-                            <li class="nav-item"><a class="nav-link" href="{{ path('app_account') }}">Mon compte</a></li>
+                            <li class="nav-item"><a class="nav-link d-flex align-items-center gap-2" href="{{ path('app_account') }}">{{ include('_avatar.html.twig', {u: app.user, size: 'sm'}) }}Mon compte</a></li>
                             <li class="nav-item">
                                 {# Déconnexion en POST + jeton CSRF : un simple lien piégé ne peut pas déconnecter l'utilisateur #}
                                 <form method="post" action="{{ path('app_logout') }}" class="d-inline">

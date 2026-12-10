@@ -56,6 +56,8 @@ Démo : connecté en client A, ouvrir `/compte/reservations/{id d'une réservati
 | Fichier **renommé** avec un UUID aléatoire, extension choisie d'après le vrai type | `src/Service/ImageUploader.php` |
 | Stockage **hors de `public/`** (`uploads/services/`) : impossible d'exécuter un fichier envoyé | `config/services.yaml` |
 | Images servies par un contrôleur qui n'accepte que le format `uuid.(jpg\|png\|webp)` (pas de `../`), avec `X-Content-Type-Options: nosniff` | `src/Controller/MediaController.php` |
+| **Photos de profil** : mêmes contrôles (`src/Form/ProfileType.php`), dossier séparé `uploads/avatars/`, visibles **seulement par leur propriétaire et l'admin** (404 pour un autre client), jamais en cache partagé (`Cache-Control: private`) ; suppression en POST + jeton CSRF ; fichier effacé du disque quand la photo ou le compte est supprimé | `src/Controller/AccountController.php`, `MediaController::avatar()` |
+| Le formulaire de profil ne contient ni l'email ni les rôles : ajouter un champ `roles` au HTML est refusé (« extra fields ») | `src/Form/ProfileType.php` |
 
 Démo : renommer un fichier PHP en `photo.jpg` et l'envoyer → « Formats acceptés : JPG, PNG ou WEBP ».
 

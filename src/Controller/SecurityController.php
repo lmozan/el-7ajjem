@@ -14,13 +14,31 @@ class SecurityController extends AbstractController
     {
         // Déjà connecté : inutile d'afficher le formulaire
         if ($this->getUser()) {
-            return $this->redirectToRoute('app_account');
+            return $this->redirectToRoute('app_after_login');
         }
 
         return $this->render('security/login.html.twig', [
             'last_username' => $authenticationUtils->getLastUsername(),
             'error' => $authenticationUtils->getLastAuthenticationError(),
         ]);
+    }
+
+    /**
+     * Page d'arrivée après connexion (default_target_path) : l'admin va sur son
+     * tableau de bord, le client sur son compte. Si l'utilisateur voulait une page
+     * protégée avant de se connecter, le firewall l'y renvoie directement.
+     */
+    #[Route(path: '/apres-connexion', name: 'app_after_login', methods: ['GET'])]
+    public function afterLogin(): Response
+    {
+        if ($this->isGranted('ROLE_ADMIN')) {
+            return $this->redirectToRoute('admin_dashboard');
+        }
+        if ($this->isGranted('ROLE_USER')) {
+            return $this->redirectToRoute('app_account');
+        }
+
+        return $this->redirectToRoute('app_login');
     }
 
     /**

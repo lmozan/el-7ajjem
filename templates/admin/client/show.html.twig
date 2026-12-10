@@ -11,6 +11,7 @@
         <div class="col-12 col-lg-4">
             <div class="card">
                 <div class="card-body">
+                    <div class="text-center mb-3">{{ include('_avatar.html.twig', {u: client, size: 'lg'}) }}</div>
                     <h1 class="h4">{{ client.fullName }}</h1>
                     {% if 'ROLE_ADMIN' in client.roles %}<span class="badge text-bg-dark mb-2">Administrateur</span>{% endif %}
                     <dl class="mb-0">

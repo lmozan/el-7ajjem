@@ -3,26 +3,50 @@
 {% block title %}Mon compte - Barbershop{% endblock %}
 
 {% block body %}
-<div class="container py-5">
+<div class="container py-5 mw-900">
     <h1 class="h3 mb-4">Mon compte</h1>
 
-    <div class="card">
-        <div class="card-body">
-            <dl class="row mb-0">
-                <dt class="col-sm-4">Nom</dt>
-                <dd class="col-sm-8">{{ user.fullName }}</dd>
+    <div class="row g-4">
+        <div class="col-12 col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    {{ include('_avatar.html.twig', {u: user, size: 'lg'}) }}
+                    <h2 class="h5 mt-3 mb-1">{{ user.fullName }}</h2>
+                    <p class="text-muted small mb-1 text-break">{{ user.email }}</p>
+                    <p class="text-muted small mb-0">Membre depuis le {{ user.createdAt|date('d/m/Y') }}</p>
+                </div>
+                {% if user.avatarFilename %}
+                    <div class="card-footer bg-white">
+                        {# Action de suppression : POST + jeton CSRF dédié #}
+                        <form method="post" action="{{ path('app_account_avatar_delete') }}"
+                              data-turbo-confirm="Supprimer votre photo de profil ?">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete-avatar') }}">
+                            <button class="btn btn-sm btn-outline-danger">Supprimer la photo</button>
+                        </form>
+                    </div>
+                {% endif %}
+            </div>
+            <a href="{{ path('reservation_index') }}" class="btn btn-dark w-100 mt-3">Voir mes réservations</a>
+        </div>
 
-                <dt class="col-sm-4">Email</dt>
-                <dd class="col-sm-8">{{ user.email }}</dd>
-
-                <dt class="col-sm-4">Téléphone</dt>
-                <dd class="col-sm-8">{{ user.phone ?? '—' }}</dd>
-
-                <dt class="col-sm-4">Membre depuis</dt>
-                <dd class="col-sm-8">{{ user.createdAt|date('d/m/Y') }}</dd>
-            </dl>
+        <div class="col-12 col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Modifier mon profil</h2>
+                    {{ form_errors(form) }}
+                    {# form_start/form_end ajoutent le jeton CSRF et l'enctype multipart pour l'upload #}
+                    {{ form_start(form) }}
+                        <div class="row">
+                            <div class="col-12 col-sm-6">{{ form_row(form.firstName) }}</div>
+                            <div class="col-12 col-sm-6">{{ form_row(form.lastName) }}</div>
+                        </div>
+                        {{ form_row(form.phone) }}
+                        {{ form_row(form.avatarFile) }}
+                        <button type="submit" class="btn btn-dark">Enregistrer</button>
+                    {{ form_end(form) }}
+                </div>
+            </div>
         </div>
     </div>
-    <a href="{{ path('reservation_index') }}" class="btn btn-dark mt-3">Voir mes réservations</a>
 </div>
 {% endblock %}

@@ -24,8 +24,11 @@
             {% for user in users %}
                 <tr>
                     <td>
-                        {{ user.fullName }}
-                        {% if 'ROLE_ADMIN' in user.roles %}<span class="badge text-bg-dark">Admin</span>{% endif %}
+                        <div class="d-flex align-items-center gap-2">
+                            {{ include('_avatar.html.twig', {u: user, size: 'sm'}) }}
+                            <span>{{ user.fullName }}</span>
+                            {% if 'ROLE_ADMIN' in user.roles %}<span class="badge text-bg-dark">Admin</span>{% endif %}
+                        </div>
                     </td>
                     <td>{{ user.email }}</td>
                     <td class="text-nowrap">{{ user.phone ?? '—' }}</td>
