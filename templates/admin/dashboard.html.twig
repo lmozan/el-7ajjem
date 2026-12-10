@@ -117,7 +117,7 @@
                         {% endfor %}
                     </div>
                     <div class="viz-axis" aria-hidden="true">
-                        {% for month in monthly %}<span>{{ month.label }}</span>{% endfor %}
+                        {% for month in monthly %}<span><span class="d-none d-sm-inline">{{ month.label }}</span><span class="d-sm-none">{{ month.label|first|upper }}</span></span>{% endfor %}
                     </div>
 
                     <details class="mt-3">
