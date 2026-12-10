@@ -22,7 +22,7 @@
                 {% if 'ROLE_ADMIN' not in client.roles %}
                     <div class="card-footer bg-white">
                         <form method="post" action="{{ path('admin_client_delete', {id: client.id}) }}"
-                              onsubmit="return confirm('Supprimer ce compte et toutes ses réservations ? Action irréversible.');">
+                              data-turbo-confirm="Supprimer ce compte et toutes ses réservations ? Action irréversible.">
                             <input type="hidden" name="_token" value="{{ csrf_token('delete-client-' ~ client.id) }}">
                             <button class="btn btn-sm btn-outline-danger">Supprimer le compte</button>
                         </form>

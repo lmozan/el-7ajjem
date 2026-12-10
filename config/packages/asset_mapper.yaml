@@ -4,6 +4,9 @@ framework:
         paths:
             - assets/
         missing_import_mode: strict
+        # Pas de polyfill chargé depuis un CDN externe (bloqué par notre CSP ;
+        # tous les navigateurs récents gèrent les importmaps nativement).
+        importmap_polyfill: false
 
 when@prod:
     framework:

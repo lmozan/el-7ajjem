@@ -61,7 +61,7 @@
                         {# Un bouton par changement autorisé ; chacun = POST + jeton CSRF propre à la réservation #}
                         {% for target in reservation.status.allowedTransitions|filter(t => t.value != 'completed' or reservation.startAt <= date()) %}
                             <form method="post" action="{{ path('admin_reservation_status', {id: reservation.id}) }}"
-                                  {% if target.value == 'cancelled' %}onsubmit="return confirm('Annuler cette réservation ?');"{% endif %}>
+                                  {% if target.value == 'cancelled' %}data-turbo-confirm="Annuler cette réservation ?"{% endif %}>
                                 <input type="hidden" name="_token" value="{{ csrf_token('reservation-status-' ~ reservation.id) }}">
                                 <input type="hidden" name="status" value="{{ target.value }}">
                                 <input type="hidden" name="return_status" value="{{ filters.status ? filters.status.value }}">

@@ -37,7 +37,7 @@
     <div class="row g-4">
         {# ---------- Réservations par jour ---------- #}
         <div class="col-12 col-xl-7">
-            <div class="card h-100 viz">
+            <div class="card h-100 viz" data-controller="viz">
                 <div class="card-body">
                     <h2 class="h6 mb-1">Réservations par jour</h2>
                     <p class="small text-muted mb-4">Hors annulations · 23 derniers jours et 7 prochains (en clair) · aujourd'hui encadré</p>
@@ -47,7 +47,7 @@
                         {% for day in per_day %}
                             <div class="viz-bar-slot {{ day.is_today ? 'is-today' }} {{ day.is_future ? 'is-future' }}"
                                  tabindex="0" aria-label="{{ day.date|date('d/m/Y') }} : {{ day.value }} réservation(s)">
-                                <div class="viz-bar" style="height: {{ (day.value / max_day * 100)|round(1) }}%"></div>
+                                <div class="viz-bar" data-viz-pct="{{ (day.value / max_day * 100)|round(1) }}"></div>
                                 <span class="viz-tip">{{ day.date|date('d/m') }} · {{ day.value }} rés.</span>
                             </div>
                         {% endfor %}
@@ -58,7 +58,7 @@
 
                     <details class="mt-3">
                         <summary class="small">Voir les données en tableau</summary>
-                        <div class="table-responsive mt-2" style="max-height: 240px">
+                        <div class="table-responsive mt-2 scroll-240">
                             <table class="table table-sm small mb-0">
                                 <thead><tr><th>Jour</th><th class="text-end">Réservations</th></tr></thead>
                                 <tbody>
@@ -75,7 +75,7 @@
 
         {# ---------- Services les plus demandés ---------- #}
         <div class="col-12 col-xl-5">
-            <div class="card h-100 viz">
+            <div class="card h-100 viz" data-controller="viz">
                 <div class="card-body">
                     <h2 class="h6 mb-1">Services les plus demandés</h2>
                     <p class="small text-muted mb-4">Nombre de réservations (hors annulations)</p>
@@ -91,7 +91,7 @@
                                     <span class="text-muted">{{ item.total }} rés. · {{ fmt.euros(item.revenue) }}</span>
                                 </div>
                                 <div class="viz-hbar-track" role="img" aria-label="{{ item.name }} : {{ item.total }} réservations">
-                                    <div class="viz-hbar" style="width: {{ (item.total / max_top * 100)|round(1) }}%"></div>
+                                    <div class="viz-hbar" data-viz-pct="{{ (item.total / max_top * 100)|round(1) }}"></div>
                                 </div>
                             </div>
                         {% endfor %}
@@ -102,7 +102,7 @@
 
         {# ---------- Chiffre d'affaires par mois ---------- #}
         <div class="col-12">
-            <div class="card viz">
+            <div class="card viz" data-controller="viz">
                 <div class="card-body">
                     <h2 class="h6 mb-1">Chiffre d'affaires par mois</h2>
                     <p class="small text-muted mb-4">Réservations terminées · 12 derniers mois</p>
@@ -111,7 +111,7 @@
                     <div class="viz-bars" role="img" aria-label="Chiffre d'affaires par mois">
                         {% for month in monthly %}
                             <div class="viz-bar-slot" tabindex="0" aria-label="{{ month.label }} : {{ fmt.euros(month.revenue) }}, {{ month.count }} réservation(s)">
-                                <div class="viz-bar" style="height: {{ (month.revenue / max_rev * 100)|round(1) }}%"></div>
+                                <div class="viz-bar" data-viz-pct="{{ (month.revenue / max_rev * 100)|round(1) }}"></div>
                                 <span class="viz-tip">{{ month.label }} · {{ fmt.euros(month.revenue) }} · {{ month.count }} rés.</span>
                             </div>
                         {% endfor %}

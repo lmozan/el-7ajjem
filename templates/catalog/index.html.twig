@@ -37,7 +37,7 @@
                 <div class="card h-100 shadow-sm">
                     {% if service.imageFilename %}
                         <img src="{{ path('media_service_image', {filename: service.imageFilename}) }}" alt="{{ service.name }}"
-                             class="card-img-top object-fit-cover" style="height: 180px">
+                             class="card-img-top object-fit-cover img-h-180">
                     {% endif %}
                     <div class="card-body d-flex flex-column">
                         <span class="badge text-bg-light align-self-start mb-2">{{ service.category.label }}</span>

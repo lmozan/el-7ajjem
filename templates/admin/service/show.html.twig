@@ -3,14 +3,14 @@
 {% block title %}{{ service.name }} - Admin{% endblock %}
 
 {% block body %}
-<div class="container py-4" style="max-width: 800px">
+<div class="container py-4 mw-800">
     {{ include('admin/_nav.html.twig') }}
     <h1 class="h3 mb-4">{{ service.name }}</h1>
 
     <div class="card">
         {% if service.imageFilename %}
             <img src="{{ path('media_service_image', {filename: service.imageFilename}) }}" alt="{{ service.name }}"
-                 class="card-img-top object-fit-cover" style="max-height: 320px">
+                 class="card-img-top object-fit-cover img-max-320">
         {% endif %}
         <div class="card-body">
             <dl class="row mb-0">

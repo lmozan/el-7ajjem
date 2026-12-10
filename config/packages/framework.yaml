@@ -3,7 +3,15 @@ framework:
     secret: '%env(APP_SECRET)%'
 
     # Note that the session will be started ONLY if you read or write from it.
-    session: true
+    session:
+        # Cookie de session : inaccessible au JavaScript (vol de session par XSS),
+        # envoyé uniquement en HTTPS quand le site est en HTTPS, et pas envoyé
+        # par les requêtes venant d'autres sites (CSRF).
+        cookie_httponly: true
+        cookie_secure: auto
+        cookie_samesite: lax
+        # Déconnexion automatique après 2 h d'inactivité
+        gc_maxlifetime: 7200
 
     #esi: true
     #fragments: true

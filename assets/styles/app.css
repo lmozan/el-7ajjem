@@ -105,3 +105,14 @@
     background: var(--series-1);
     border-radius: 4px;
 }
+
+/* Classes utilitaires (remplacent les attributs style="..." interdits par la CSP) */
+.mw-700 { max-width: 700px; }
+.mw-800 { max-width: 800px; }
+.mw-900 { max-width: 900px; }
+.img-h-180 { height: 180px; }
+.img-max-320 { max-height: 320px; }
+.img-max-360 { max-height: 360px; }
+.scroll-240 { max-height: 240px; }
+.viz-bar { height: 0; }
+.viz-hbar { width: 0; }

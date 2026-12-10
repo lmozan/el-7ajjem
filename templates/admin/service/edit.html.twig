@@ -3,7 +3,7 @@
 {% block title %}Modifier {{ service.name }} - Admin{% endblock %}
 
 {% block body %}
-<div class="container py-4" style="max-width: 800px">
+<div class="container py-4 mw-800">
     {{ include('admin/_nav.html.twig') }}
     <h1 class="h3 mb-4">Modifier « {{ service.name }} »</h1>
     {{ include('admin/service/_form.html.twig', {button_label: 'Mettre à jour'}) }}
