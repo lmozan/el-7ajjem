@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Réservation du {{ reservation.startAt|date('d/m/Y') }} - Barbershop{% endblock %}
+{% block title %}Réservation du {{ reservation.startAt|date('d/m/Y') }} - {{ shop_name }}{% endblock %}
 
 {% block body %}
 <div class="container py-4 mw-700">

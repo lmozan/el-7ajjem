@@ -13,7 +13,7 @@
 } %}
 {% set info = titles[status_code] ?? ['Une erreur est survenue', 'Le problème a été enregistré. Merci de réessayer dans quelques instants.'] %}
 
-{% block title %}{{ info[0] }} - Barbershop{% endblock %}
+{% block title %}{{ info[0] }} - {{ shop_name }}{% endblock %}
 
 {% block body %}
 <div class="container py-5 text-center mw-700">

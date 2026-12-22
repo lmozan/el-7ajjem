@@ -124,3 +124,18 @@
 .avatar-md { width: 48px; height: 48px; font-size: 1rem; }
 .avatar-lg { width: 128px; height: 128px; font-size: 2.5rem; }
 .avatar-initials { background: #212529; color: #c9a227; font-weight: 600; }
+
+/* ---------- Page d'accueil El 7ajjem ---------- */
+:root { --gold: #c9a227; --gold-dark: #a8861c; --ink: #141414; }
+.home-hero { background: var(--ink); border-bottom: 3px solid var(--gold); }
+.home-eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; font-weight: 600; }
+.home-lead { color: #cfcfcf; }
+.btn-gold { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 600; }
+.btn-gold:hover, .btn-gold:focus { background: var(--gold-dark); border-color: var(--gold-dark); color: var(--ink); }
+.home-facts li { display: flex; flex-direction: column; padding: .75rem 0 .75rem 1rem; border-left: 2px solid var(--gold); margin-bottom: .75rem; }
+.home-facts-label { color: var(--gold); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; }
+.home-service { transition: transform .15s ease, box-shadow .15s ease; }
+.home-service:hover { transform: translateY(-2px); box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .12) !important; }
+.home-service-img { display: block; overflow: hidden; border-radius: var(--bs-card-inner-border-radius) var(--bs-card-inner-border-radius) 0 0; }
+.home-badge { background: #f3ecd6; color: #6b5512; font-weight: 600; }
+.home-step { flex: 0 0 2.5rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--ink); color: var(--gold); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }

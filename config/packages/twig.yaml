@@ -2,6 +2,9 @@ twig:
     file_name_pattern: '*.twig'
     # Les formulaires Symfony sont rendus avec les classes Bootstrap 5
     form_themes: ['bootstrap_5_layout.html.twig']
+    # Nom du salon, disponible dans tous les templates : {{ shop_name }}
+    globals:
+        shop_name: 'El 7ajjem'
 
 when@test:
     twig:

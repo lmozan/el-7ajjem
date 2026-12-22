@@ -1,4 +1,4 @@
-# 💈 Barbershop — réservation de services
+# 💈 El 7ajjem — réservation de services de barbier
 
 Application Symfony 7 de réservation pour un salon de barbier, avec un espace client et un espace administrateur.
 Projet du module « Développement des applications sécurisées ».
