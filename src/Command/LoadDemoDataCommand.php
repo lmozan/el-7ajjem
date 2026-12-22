@@ -10,6 +10,7 @@ use App\Enum\ServiceCategory;
 use App\Repository\ServiceRepository;
 use App\Repository\UserRepository;
 use App\Service\DemoAvatarProvider;
+use App\Service\DemoServiceImage;
 use App\Service\BookingManager;
 use App\Service\ImageUploader;
 use Doctrine\ORM\EntityManagerInterface;
@@ -19,7 +20,6 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
-use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 /**
@@ -35,26 +35,23 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 #[AsCommand(name: 'app:demo:load', description: 'Charge des données de démonstration (services, clients, réservations)')]
 final class LoadDemoDataCommand extends Command
 {
-    private const SERVICES = [
+    /** Services de démo : aussi utilisés par app:demo:services pour compléter une base existante. */
+    public const SERVICES = [
         ['Coupe Signature Prestige', ServiceCategory::Coupe, '25.00', 30, "Coupe sur mesure aux ciseaux et à la tondeuse, shampoing aux huiles essentielles et coiffage final.\nL'élégance intemporelle, ajustée à votre style."],
         ['Dégradé Royal', ServiceCategory::Coupe, '30.00', 45, "Dégradé millimétré à la tondeuse, contours sculptés au rasoir.\nFinition à la pommade premium."],
         ['Barbe Impériale', ServiceCategory::Barbe, '15.00', 30, "Sculpture de la barbe aux ciseaux et à la tondeuse, lignes nettes.\nHuile à barbe au bois de santal offerte."],
         ['Rasage du Gentleman', ServiceCategory::Barbe, '25.00', 45, "Rasage au coupe-chou, serviettes chaudes, mousse onctueuse et baume apaisant.\nLe rituel des grands salons d'antan."],
         ['Rituel Visage Élixir Doré', ServiceCategory::Soin, '35.00', 45, "Nettoyage profond, gommage et masque hydratant aux extraits précieux, pensés pour la peau masculine."],
         ["L'Expérience Couronne", ServiceCategory::Forfait, '38.00', 60, "La Coupe Signature et la Barbe Impériale réunies en un seul rendez-vous, à tarif privilégié."],
+        ['Contours Cristal', ServiceCategory::Barbe, '10.00', 15, "Entretien express des contours de la barbe et de la nuque au rasoir, entre deux tailles complètes."],
+        ['Soin Cuir Chevelu Ambre', ServiceCategory::Soin, '20.00', 30, "Massage relaxant, gommage doux du cuir chevelu et lotion fortifiante à l'ambre."],
+        ['Coloration Barbe Onyx', ServiceCategory::Soin, '20.00', 30, "Camouflage des poils blancs de la barbe, teinte naturelle choisie avec vous."],
+        ['Le Grand Cérémonial', ServiceCategory::Forfait, '75.00', 90, "Coupe Signature, rasage traditionnel au coupe-chou et Rituel Visage Élixir Doré.\nPour un mariage ou un grand jour."],
     ];
 
     private const CLIENTS = [
         ['Lucas', 'Martin'], ['Hugo', 'Bernard'], ['Yanis', 'Petit'], ['Nathan', 'Robert'],
         ['Karim', 'Benali'], ['Thomas', 'Moreau'], ['Mehdi', 'Haddad'], ['Julien', 'Lefèvre'],
-    ];
-
-    /** Couleur d'accent de l'image selon la catégorie */
-    private const COLORS = [
-        'coupe' => [37, 125, 224],
-        'barbe' => [176, 58, 46],
-        'soin' => [46, 139, 87],
-        'forfait' => [200, 150, 40],
     ];
 
     public function __construct(
@@ -64,6 +61,7 @@ final class LoadDemoDataCommand extends Command
         private readonly ServiceRepository $serviceRepository,
         private readonly UserRepository $userRepository,
         private readonly DemoAvatarProvider $avatars,
+        private readonly DemoServiceImage $serviceImages,
         private readonly ImageUploader $avatarUploader,
     ) {
         parent::__construct();
@@ -103,7 +101,7 @@ final class LoadDemoDataCommand extends Command
                 ->setDuration($duration)
                 ->setDescription($description)
                 ->setActive(true)
-                ->setImageFilename($this->createImage($category, \count($services)));
+                ->setImageFilename($this->serviceImages->create($category, \count($services)));
             $this->em->persist($service);
             $services[] = $service;
         }
@@ -229,40 +227,6 @@ final class LoadDemoDataCommand extends Command
         }
 
         return 0;
-    }
-
-    /**
-     * Dessine une image d'illustration (fond sombre + bandes "enseigne de barbier")
-     * puis la fait passer par le même ImageUploader que le formulaire admin
-     * (vérification du type réel + nom UUID).
-     */
-    private function createImage(ServiceCategory $category, int $variant): string
-    {
-        [$r, $g, $b] = self::COLORS[$category->value];
-        $w = 800;
-        $h = 500;
-        $img = imagecreatetruecolor($w, $h);
-
-        for ($y = 0; $y < $h; ++$y) {
-            $t = $y / $h;
-            imageline($img, 0, $y, $w, $y, imagecolorallocate($img, (int) (30 + 20 * $t), (int) (32 + 20 * $t), (int) (38 + 22 * $t)));
-        }
-
-        $accent = imagecolorallocate($img, $r, $g, $b);
-        $white = imagecolorallocate($img, 240, 240, 240);
-        $stripeX = 120 + $variant * 90;
-        for ($k = -6; $k < 14; ++$k) {
-            $x = $stripeX + $k * 60;
-            imagefilledpolygon($img, [$x, 0, $x + 30, 0, $x + 30 - $h, $h, $x - $h, $h], 0 === $k % 2 ? $accent : $white);
-        }
-        // Bande sombre centrale pour donner du relief
-        imagefilledrectangle($img, 0, 360, $w, $h, imagecolorallocatealpha($img, 20, 20, 24, 20));
-
-        $tmp = tempnam(sys_get_temp_dir(), 'demo');
-        imagepng($img, $tmp);
-        imagedestroy($img);
-
-        return $this->uploader->upload(new UploadedFile($tmp, 'demo.png', 'image/png', null, true));
     }
 
     private function purge(): void
