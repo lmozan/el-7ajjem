@@ -14,22 +14,24 @@
     <div class="row g-3 mb-4">
         {% set tiles = [
             {label: "Rendez-vous aujourd'hui", value: kpis.today, link: path('admin_reservation_index', {period: 'today'})},
-            {label: 'À confirmer', value: kpis.pending, link: path('admin_reservation_index', {status: 'pending', period: 'upcoming'})},
+            {label: 'À confirmer', value: kpis.pending, alert: kpis.pending > 0, link: path('admin_reservation_index', {status: 'pending', period: 'upcoming'})},
             {label: "Chiffre d'affaires du mois", value: fmt.euros(kpis.revenue_month)},
             {label: "Chiffre d'affaires total", value: fmt.euros(kpis.revenue_total)},
             {label: 'Clients inscrits', value: kpis.clients, link: path('admin_client_index')},
         ] %}
         {% for tile in tiles %}
             <div class="col-6 col-md-4 col-xl">
-                <div class="card h-100 stat-tile">
-                    <div class="card-body">
+                {# Tuile cliquable en entier quand elle mène à une liste ; sinon simple carte #}
+                {% set tag = tile.link is defined ? 'a' : 'div' %}
+                <{{ tag }} {% if tile.link is defined %}href="{{ tile.link }}" {% endif %}class="card h-100 stat-tile {{ tile.link is defined ? 'stat-tile-link' }} {{ tile.alert|default(false) ? 'stat-tile-alert' }}">
+                    <div class="card-body d-flex flex-column">
                         <div class="stat-label">{{ tile.label }}</div>
-                        <div class="stat-value">{{ tile.value }}</div>
+                        <div class="stat-value flex-grow-1">{{ tile.value }}</div>
                         {% if tile.link is defined %}
-                            <a href="{{ tile.link }}" class="small stretched-link">Voir</a>
+                            <span class="stat-more">Voir le détail <span aria-hidden="true">→</span></span>
                         {% endif %}
                     </div>
-                </div>
+                </{{ tag }}>
             </div>
         {% endfor %}
     </div>
@@ -56,8 +58,8 @@
                         {% for day in per_day %}<span>{{ loop.index0 % 5 == 0 or day.is_today ? day.label }}</span>{% endfor %}
                     </div>
 
-                    <details class="mt-3">
-                        <summary class="small">Voir les données en tableau</summary>
+                    <details class="mt-3 viz-details">
+                        <summary>Données en tableau</summary>
                         <div class="table-responsive mt-2 scroll-240">
                             <table class="table table-sm small mb-0">
                                 <thead><tr><th>Jour</th><th class="text-end">Réservations</th></tr></thead>
@@ -120,8 +122,8 @@
                         {% for month in monthly %}<span><span class="d-none d-sm-inline">{{ month.label }}</span><span class="d-sm-none">{{ month.label|first|upper }}</span></span>{% endfor %}
                     </div>
 
-                    <details class="mt-3">
-                        <summary class="small">Voir les données en tableau</summary>
+                    <details class="mt-3 viz-details">
+                        <summary>Données en tableau</summary>
                         <div class="table-responsive mt-2">
                             <table class="table table-sm small mb-0">
                                 <thead><tr><th>Mois</th><th class="text-end">Réservations</th><th class="text-end">Chiffre d'affaires</th></tr></thead>

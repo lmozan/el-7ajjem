@@ -29,8 +29,8 @@
     </div>
 
     <div class="mt-3 d-flex flex-wrap gap-2">
-        <a href="{{ path('admin_service_index') }}" class="btn btn-link">Retour à la liste</a>
-        <a href="{{ path('admin_service_edit', {id: service.id}) }}" class="btn btn-outline-primary">Modifier</a>
+        <a href="{{ path('admin_service_index') }}" class="btn btn-back"><span class="btn-back-arrow" aria-hidden="true">←</span>Retour à la liste</a>
+        <a href="{{ path('admin_service_edit', {id: service.id}) }}" class="btn btn-dark">Modifier</a>
         {{ include('admin/service/_delete_form.html.twig') }}
     </div>
 </div>

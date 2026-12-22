@@ -26,7 +26,7 @@
                     </div>
                     <div class="d-flex align-items-center gap-2">
                         <span class="badge text-bg-{{ reservation.status.badge }}">{{ reservation.status.label }}</span>
-                        <a href="{{ path('reservation_show', {id: reservation.id}) }}" class="btn btn-sm btn-outline-secondary">Détails</a>
+                        <a href="{{ path('reservation_show', {id: reservation.id}) }}" class="btn btn-sm btn-outline-dark">Détails</a>
                         {{ include('reservation/_cancel_form.html.twig') }}
                     </div>
                 </div>

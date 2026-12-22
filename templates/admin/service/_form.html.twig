@@ -20,5 +20,5 @@
     {{ form_row(form.active) }}
 
     <button class="btn btn-dark">{{ button_label|default('Enregistrer') }}</button>
-    <a href="{{ path('admin_service_index') }}" class="btn btn-link">Retour à la liste</a>
+    <a href="{{ path('admin_service_index') }}" class="btn btn-back"><span class="btn-back-arrow" aria-hidden="true">←</span>Retour à la liste</a>
 {{ form_end(form) }}

@@ -34,7 +34,7 @@
                     <td class="text-nowrap">{{ user.phone ?? '—' }}</td>
                     <td class="text-end">{{ user.reservations|length }}</td>
                     <td>{{ user.createdAt|date('d/m/Y') }}</td>
-                    <td class="text-end"><a href="{{ path('admin_client_show', {id: user.id}) }}" class="btn btn-sm btn-outline-secondary">Fiche</a></td>
+                    <td class="text-end"><a href="{{ path('admin_client_show', {id: user.id}) }}" class="btn btn-sm btn-outline-dark">Fiche</a></td>
                 </tr>
             {% else %}
                 <tr><td colspan="6" class="text-center text-muted py-4">Aucun compte trouvé.</td></tr>

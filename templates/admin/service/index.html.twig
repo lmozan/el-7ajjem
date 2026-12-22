@@ -44,8 +44,8 @@
                         {% endif %}
                     </td>
                     <td class="text-end text-nowrap">
-                        <a href="{{ path('admin_service_show', {id: service.id}) }}" class="btn btn-sm btn-outline-secondary">Voir</a>
-                        <a href="{{ path('admin_service_edit', {id: service.id}) }}" class="btn btn-sm btn-outline-primary">Modifier</a>
+                        <a href="{{ path('admin_service_show', {id: service.id}) }}" class="btn btn-sm btn-outline-dark">Voir</a>
+                        <a href="{{ path('admin_service_edit', {id: service.id}) }}" class="btn btn-sm btn-dark">Modifier</a>
                         {{ include('admin/service/_delete_form.html.twig', {small: true}) }}
                     </td>
                 </tr>

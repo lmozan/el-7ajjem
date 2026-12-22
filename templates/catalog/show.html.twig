@@ -4,7 +4,7 @@
 
 {% block body %}
 <div class="container py-4 mw-900">
-    <a href="{{ path('catalog_index') }}" class="btn btn-link px-0 mb-3">← Tous les services</a>
+    <a href="{{ path('catalog_index') }}" class="btn btn-back mb-3"><span class="btn-back-arrow" aria-hidden="true">←</span>Tous les services</a>
     <div class="row g-4">
         <div class="col-12 col-md-6">
             {% if service.imageFilename %}
