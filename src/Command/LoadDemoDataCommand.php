@@ -9,7 +9,7 @@ use App\Enum\ReservationStatus;
 use App\Enum\ServiceCategory;
 use App\Repository\ServiceRepository;
 use App\Repository\UserRepository;
-use App\Service\AvatarIllustrator;
+use App\Service\DemoAvatarProvider;
 use App\Service\BookingManager;
 use App\Service\ImageUploader;
 use Doctrine\ORM\EntityManagerInterface;
@@ -63,7 +63,7 @@ final class LoadDemoDataCommand extends Command
         private readonly ImageUploader $uploader,
         private readonly ServiceRepository $serviceRepository,
         private readonly UserRepository $userRepository,
-        private readonly AvatarIllustrator $illustrator,
+        private readonly DemoAvatarProvider $avatars,
         private readonly ImageUploader $avatarUploader,
     ) {
         parent::__construct();
@@ -143,7 +143,7 @@ final class LoadDemoDataCommand extends Command
             ->setPhone('06 '.implode(' ', array_map(fn () => \sprintf('%02d', mt_rand(0, 99)), range(1, 4))))
             ->setRoles($roles);
         $user->setPassword($this->hasher->hashPassword($user, $password));
-        $user->setAvatarFilename($this->illustrator->createFor($user)); // portrait illustré
+        $user->setAvatarFilename($this->avatars->createFor($user)); // photo de profil de démo
         $this->em->persist($user);
 
         if ($roles !== [] || $show) {
