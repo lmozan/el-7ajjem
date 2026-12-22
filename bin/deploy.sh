@@ -17,6 +17,9 @@ git pull --ff-only
 echo "==> Dépendances PHP (sans les outils de développement)"
 composer install --no-dev --optimize-autoloader --no-interaction --no-progress
 
+echo "==> Failles connues dans les dépendances"
+composer audit --no-dev --locked || echo "ATTENTION : des failles sont signalées, mettez à jour les dépendances (voir SECURITE.md)." >&2
+
 echo "==> Compression des données de symfony/intl (gain ~17 Mo sur le quota)"
 php vendor/symfony/intl/Resources/bin/compress > /dev/null
 

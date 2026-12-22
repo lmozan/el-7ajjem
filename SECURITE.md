@@ -96,6 +96,13 @@ Ajoutés à chaque réponse par `src/EventSubscriber/SecurityHeadersSubscriber.p
 - Statuts : seuls les changements logiques sont acceptés (en attente → confirmée → terminée, annulation possible avant) ; « terminée » seulement après l'heure du rendez-vous.
 - Un service déjà réservé ne peut pas être supprimé (seulement désactivé).
 
+## 9. Dépendances à jour
+
+- `composer audit` compare les versions installées aux failles publiées (base de données Packagist / FriendsOfPHP).
+- Le 22/12/2026, il signalait 67 failles dans Symfony 7.4.25 et Twig 3.31 (dont une fixation de session, un fichier uploadé pointant vers n'importe quel fichier du serveur, un contournement d'`access_control`).
+- Correction : `composer update "symfony/*" "twig/*" --with-all-dependencies` → Symfony 7.4.27, Twig 3.32.1. `composer audit` : aucune faille.
+- À relancer avant chaque mise en ligne : une application sûre aujourd'hui peut devenir vulnérable demain sans changer une ligne de code.
+
 ## Note sur l'environnement de développement
 
 En mode `dev`, la barre de debug Symfony ajoute ses propres nonces et `'unsafe-inline'` à la CSP (les navigateurs ignorent `'unsafe-inline'` dès qu'un nonce est présent). En **production**, la CSP est exactement celle définie dans `SecurityHeadersSubscriber`.
