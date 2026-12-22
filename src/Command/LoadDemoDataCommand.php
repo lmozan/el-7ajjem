@@ -9,6 +9,7 @@ use App\Enum\ReservationStatus;
 use App\Enum\ServiceCategory;
 use App\Repository\ServiceRepository;
 use App\Repository\UserRepository;
+use App\Service\AvatarIllustrator;
 use App\Service\BookingManager;
 use App\Service\ImageUploader;
 use Doctrine\ORM\EntityManagerInterface;
@@ -62,6 +63,8 @@ final class LoadDemoDataCommand extends Command
         private readonly ImageUploader $uploader,
         private readonly ServiceRepository $serviceRepository,
         private readonly UserRepository $userRepository,
+        private readonly AvatarIllustrator $illustrator,
+        private readonly ImageUploader $avatarUploader,
     ) {
         parent::__construct();
     }
@@ -107,7 +110,7 @@ final class LoadDemoDataCommand extends Command
 
         // ---------- Comptes ----------
         $accounts = [];
-        $admin = $this->createUser('Admin', 'Barbershop', 'admin@barbershop.test', ['ROLE_ADMIN'], $accounts);
+        $admin = $this->createUser('Admin', 'El 7ajjem', 'admin@barbershop.test', ['ROLE_ADMIN'], $accounts);
         $clients = [];
         foreach (self::CLIENTS as $i => [$first, $last]) {
             $email = strtolower($this->ascii($first).'.'.$this->ascii($last)).'@example.com';
@@ -140,6 +143,7 @@ final class LoadDemoDataCommand extends Command
             ->setPhone('06 '.implode(' ', array_map(fn () => \sprintf('%02d', mt_rand(0, 99)), range(1, 4))))
             ->setRoles($roles);
         $user->setPassword($this->hasher->hashPassword($user, $password));
+        $user->setAvatarFilename($this->illustrator->createFor($user)); // portrait illustré
         $this->em->persist($user);
 
         if ($roles !== [] || $show) {
@@ -265,6 +269,9 @@ final class LoadDemoDataCommand extends Command
     {
         foreach ($this->serviceRepository->findAll() as $service) {
             $this->uploader->remove($service->getImageFilename());
+        }
+        foreach ($this->userRepository->findAll() as $user) {
+            $this->avatarUploader->remove($user->getAvatarFilename());
         }
         $this->em->createQuery('DELETE FROM App\Entity\Reservation r')->execute();
         $this->em->createQuery('DELETE FROM App\Entity\Service s')->execute();
