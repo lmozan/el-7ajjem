@@ -16,33 +16,34 @@
         {% endblock %}
     </head>
     <body class="d-flex flex-column min-vh-100">
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-lux">
             <div class="container">
-                <a class="navbar-brand" href="{{ path('app_home') }}">💈 {{ shop_name }}</a>
+                <a class="navbar-brand brand-lux" href="{{ path('app_home') }}"><span class="brand-mark" aria-hidden="true">✦</span>{{ shop_name }}</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                         aria-controls="mainNav" aria-expanded="false" aria-label="Menu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="mainNav">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link" href="{{ path('app_home') }}">Accueil</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{{ path('catalog_index') }}">Services</a></li>
+                    <ul class="navbar-nav ms-auto align-items-lg-center nav-lux">
+                        {% set route = app.request.attributes.get('_route') %}
+                        <li class="nav-item"><a class="nav-link {{ route == 'app_home' ? 'active' }}" href="{{ path('app_home') }}">Accueil</a></li>
+                        <li class="nav-item"><a class="nav-link {{ route starts with 'catalog_' ? 'active' }}" href="{{ path('catalog_index') }}">Services</a></li>
                         {% if is_granted('ROLE_ADMIN') %}
-                            <li class="nav-item"><a class="nav-link" href="{{ path('admin_dashboard') }}">Admin</a></li>
+                            <li class="nav-item"><a class="nav-link {{ route starts with 'admin_' ? 'active' }}" href="{{ path('admin_dashboard') }}">Admin</a></li>
                         {% endif %}
                         {% if is_granted('ROLE_USER') %}
-                            <li class="nav-item"><a class="nav-link" href="{{ path('reservation_index') }}">Mes réservations</a></li>
-                            <li class="nav-item"><a class="nav-link d-flex align-items-center gap-2" href="{{ path('app_account') }}">{{ include('_avatar.html.twig', {u: app.user, size: 'sm'}) }}Mon compte</a></li>
+                            <li class="nav-item"><a class="nav-link {{ route starts with 'reservation_' ? 'active' }}" href="{{ path('reservation_index') }}">Mes réservations</a></li>
+                            <li class="nav-item"><a class="nav-link nav-account {{ route starts with 'app_account' ? 'active' }} d-flex align-items-center gap-2" href="{{ path('app_account') }}">{{ include('_avatar.html.twig', {u: app.user, size: 'sm'}) }}Mon compte</a></li>
                             <li class="nav-item">
                                 {# Déconnexion en POST + jeton CSRF : un simple lien piégé ne peut pas déconnecter l'utilisateur #}
                                 <form method="post" action="{{ path('app_logout') }}" class="d-inline">
                                     <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('logout') }}">
-                                    <button type="submit" class="btn btn-link nav-link">Déconnexion</button>
+                                    <button type="submit" class="btn btn-link nav-link nav-logout">Déconnexion</button>
                                 </form>
                             </li>
                         {% else %}
                             <li class="nav-item"><a class="nav-link" href="{{ path('app_login') }}">Connexion</a></li>
-                            <li class="nav-item"><a class="nav-link" href="{{ path('app_register') }}">Inscription</a></li>
+                            <li class="nav-item"><a class="btn btn-gold btn-sm ms-lg-2 my-2 my-lg-0" href="{{ path('app_register') }}">Inscription</a></li>
                         {% endif %}
                     </ul>
                 </div>
@@ -63,8 +64,12 @@
             {% block body %}{% endblock %}
         </main>
 
-        <footer class="bg-dark text-light py-3 mt-auto">
-            <div class="container text-center small">&copy; {{ 'now'|date('Y') }} {{ shop_name }}</div>
+        <footer class="footer-lux mt-auto">
+            <div class="container text-center small py-4">
+                <div class="footer-brand mb-1">{{ shop_name }}</div>
+                <div>Salon de barbier · Lundi au samedi, 9 h – 19 h</div>
+                <div class="footer-copy mt-2">&copy; {{ 'now'|date('Y') }} {{ shop_name }}</div>
+            </div>
         </footer>
     </body>
 </html>

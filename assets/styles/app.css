@@ -1,4 +1,4 @@
-/* Styles personnalisés du Barbershop */
+/* Thème El 7ajjem : noir, ivoire et or */
 
 .nav-pills .nav-link.active {
     background-color: #212529;
@@ -176,3 +176,84 @@
 .viz-details > summary::before { content: "▸"; transition: transform .15s ease; }
 .viz-details[open] > summary::before { transform: rotate(90deg); }
 .viz-details > summary:hover { background: #f8f9fa; }
+
+/* =====================================================================
+   THÈME LUXE — noir profond, ivoire, or
+   (chargé après Bootstrap : ces règles l'emportent)
+   ===================================================================== */
+@font-face {
+    font-family: "Playfair Display";
+    src: url("../fonts/playfair-display-latin.woff2") format("woff2");
+    font-weight: 400 900;
+    font-display: swap;
+}
+:root {
+    --gold: #c9a227; --gold-dark: #a8861c; --gold-soft: #f3ecd6; --ink: #141414;
+    --ivory: #faf7f0; --line: #e9e1cc;
+    --bs-body-bg: var(--ivory);
+    --bs-body-color: #1f1c17;
+    --bs-link-color: #8a6d12; --bs-link-color-rgb: 138, 109, 18;
+    --bs-link-hover-color: #5e4a0c; --bs-link-hover-color-rgb: 94, 74, 12;
+    --bs-border-color: var(--line);
+    --bs-focus-ring-color: rgba(201, 162, 39, .3);
+}
+.lux-serif, h1, h2, h3, .h1, .h2, .h3, .display-4, .display-5 {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    letter-spacing: .01em;
+}
+
+/* Barre de navigation */
+.navbar-lux { background: var(--ink); border-bottom: 1px solid rgba(201, 162, 39, .55); }
+.brand-lux { font-family: "Playfair Display", Georgia, serif; font-weight: 700; letter-spacing: .06em; color: var(--gold) !important; display: inline-flex; align-items: center; gap: .5rem; }
+.brand-mark { font-size: .85em; }
+.nav-lux .nav-link { color: #e9e3d3; font-size: .95rem; padding: .5rem .75rem; border-radius: 6px; line-height: 1.5; }
+.nav-lux .nav-link:hover, .nav-lux .nav-link:focus-visible { color: var(--gold); }
+.nav-lux .nav-link.active { color: var(--gold); }
+@media (min-width: 992px) {
+    .nav-lux .nav-link.active { box-shadow: inset 0 -2px 0 var(--gold); border-radius: 0; }
+}
+/* « Mon compte » avec la photo : même hauteur que les autres liens */
+.nav-lux .nav-account { padding-top: .25rem; padding-bottom: .25rem; }
+.nav-lux .nav-account .avatar { width: 30px; height: 30px; border: 1px solid var(--gold); }
+.nav-lux .nav-logout { font-size: .95rem; padding: .5rem .75rem; text-decoration: none; border: 0; }
+
+/* Pied de page */
+.footer-lux { background: var(--ink); color: #b8b1a1; border-top: 1px solid rgba(201, 162, 39, .55); }
+.footer-brand { font-family: "Playfair Display", Georgia, serif; color: var(--gold); font-size: 1.15rem; letter-spacing: .06em; }
+.footer-copy { color: #7d776a; font-size: .75rem; }
+
+/* Boutons */
+.btn-dark { --bs-btn-bg: var(--ink); --bs-btn-border-color: var(--ink); --bs-btn-hover-bg: #000; --bs-btn-hover-border-color: var(--gold); --bs-btn-hover-color: var(--gold); --bs-btn-active-bg: #000; --bs-btn-active-color: var(--gold); }
+.btn-outline-dark { --bs-btn-color: var(--ink); --bs-btn-border-color: #cfc6ae; --bs-btn-hover-bg: var(--ink); --bs-btn-hover-border-color: var(--ink); --bs-btn-hover-color: var(--gold); }
+.btn-gold { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 600; }
+.btn-gold:hover, .btn-gold:focus-visible { background: var(--gold-dark); border-color: var(--gold-dark); color: var(--ink); }
+.btn { letter-spacing: .02em; }
+
+/* Cartes, tableaux, formulaires */
+.card { --bs-card-border-color: var(--line); --bs-card-bg: #fff; border-radius: 10px; }
+.card.shadow-sm, .shadow-sm { box-shadow: 0 2px 10px rgba(60, 45, 10, .06) !important; }
+.card-footer.bg-white { background: #fff !important; }
+.table { --bs-table-bg: transparent; }
+.table > thead th { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: #7a7262; border-bottom: 1px solid var(--gold); font-weight: 600; }
+.form-control:focus, .form-select:focus, .form-check-input:focus { border-color: var(--gold); box-shadow: 0 0 0 .2rem rgba(201, 162, 39, .2); }
+.form-check-input:checked { background-color: var(--ink); border-color: var(--ink); }
+.form-label { font-weight: 500; }
+.badge.text-bg-light { background: var(--gold-soft) !important; color: #6b5512 !important; }
+.badge.text-bg-dark { background: var(--ink) !important; color: var(--gold) !important; }
+
+/* Menu de l'espace admin */
+.nav-pills .nav-link { color: var(--ink); border: 1px solid transparent; }
+.nav-pills .nav-link:hover { border-color: var(--line); }
+.nav-pills .nav-link.active { background-color: var(--ink); color: var(--gold); }
+
+/* Titres de page : filet doré sous le premier titre */
+main h1.h3, main h1.h2 { position: relative; padding-bottom: .5rem; }
+main h1.h3::after, main h1.h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 48px; height: 2px; background: var(--gold); }
+
+/* Tuiles et boutons déjà personnalisés : accord avec l'ivoire */
+.btn-back { background: #fff; border-color: var(--line); }
+.stat-tile { border-color: var(--line); border-left-color: var(--ink); }
+.viz { --series-1: #b08d22; }
+.alert { border-radius: 8px; }
+.text-center h1.h3::after { left: 50%; transform: translateX(-50%); }
+h4, .h4 { font-family: "Playfair Display", Georgia, serif; }
