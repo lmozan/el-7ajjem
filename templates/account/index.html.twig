@@ -26,7 +26,11 @@
                     </div>
                 {% endif %}
             </div>
-            <a href="{{ path('reservation_index') }}" class="btn btn-dark w-100 mt-3">Voir mes réservations</a>
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('admin_dashboard') }}" class="btn btn-dark w-100 mt-3">Tableau de bord</a>
+            {% else %}
+                <a href="{{ path('reservation_index') }}" class="btn btn-dark w-100 mt-3">Voir mes réservations</a>
+            {% endif %}
         </div>
 
         <div class="col-12 col-md-8">

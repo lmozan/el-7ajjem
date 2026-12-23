@@ -3,12 +3,16 @@
 namespace App\Service;
 
 use App\Enum\ServiceCategory;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\String\Slugger\AsciiSlugger;
 
 /**
- * Image provisoire d'un service de démonstration : bandes en biais aux couleurs de sa catégorie.
- * L'image passe par le même ImageUploader que le formulaire admin (vérification du type réel + nom UUID).
- * L'administrateur la remplace ensuite par une vraie photo.
+ * Photo d'un service de démonstration.
+ * Si resources/demo-services/<nom-du-service>.webp existe, c'est cette photo qui est utilisée ;
+ * sinon, image provisoire : bandes en biais aux couleurs de la catégorie.
+ * Dans les deux cas l'image passe par le même ImageUploader que le formulaire admin
+ * (vérification du type réel + nom UUID).
  */
 final class DemoServiceImage
 {
@@ -20,12 +24,22 @@ final class DemoServiceImage
         'forfait' => [200, 150, 40],
     ];
 
-    public function __construct(private readonly ImageUploader $uploader)
-    {
+    public function __construct(
+        private readonly ImageUploader $uploader,
+        #[Autowire('%kernel.project_dir%/resources/demo-services')]
+        private readonly string $photoDir,
+    ) {
     }
 
-    public function create(ServiceCategory $category, int $variant): string
+    public function create(ServiceCategory $category, int $variant, ?string $name = null): string
     {
+        if (null !== $name) {
+            $photo = $this->photoDir.'/'.(new AsciiSlugger())->slug($name)->lower().'.webp';
+            if (is_file($photo)) {
+                return $this->uploadCopy($photo, 'image/webp');
+            }
+        }
+
         [$r, $g, $b] = self::COLORS[$category->value];
         $w = 800;
         $h = 500;
@@ -52,6 +66,18 @@ final class DemoServiceImage
 
         try {
             return $this->uploader->upload(new UploadedFile($tmp, 'demo.png', 'image/png', null, true));
+        } finally {
+            @unlink($tmp);
+        }
+    }
+
+    /** Copie temporaire : l'uploader déplace le fichier, l'original du dépôt reste intact. */
+    private function uploadCopy(string $path, string $mime): string
+    {
+        $tmp = tempnam(sys_get_temp_dir(), 'demo');
+        copy($path, $tmp);
+        try {
+            return $this->uploader->upload(new UploadedFile($tmp, basename($path), $mime, null, true));
         } finally {
             @unlink($tmp);
         }

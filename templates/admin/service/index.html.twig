@@ -34,7 +34,7 @@
                     </td>
                     <td>{{ service.name }}</td>
                     <td>{{ service.category.label }}</td>
-                    <td class="text-end">{{ service.price|number_format(2, ',', ' ') }} €</td>
+                    <td class="text-end text-nowrap">{{ service.price|number_format(2, ',', ' ') }} €</td>
                     <td class="text-end">{{ service.duration }} min</td>
                     <td>
                         {% if service.active %}

@@ -101,7 +101,7 @@ final class LoadDemoDataCommand extends Command
                 ->setDuration($duration)
                 ->setDescription($description)
                 ->setActive(true)
-                ->setImageFilename($this->serviceImages->create($category, \count($services)));
+                ->setImageFilename($this->serviceImages->create($category, \count($services), $name));
             $this->em->persist($service);
             $services[] = $service;
         }

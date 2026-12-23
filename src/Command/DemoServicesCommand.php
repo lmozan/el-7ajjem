@@ -45,7 +45,7 @@ final class DemoServicesCommand extends Command
                 ->setDuration($duration)
                 ->setDescription($description)
                 ->setActive(true)
-                ->setImageFilename($this->serviceImages->create($category, $i)));
+                ->setImageFilename($this->serviceImages->create($category, $i, $name)));
             $added[] = $name;
         }
         $this->em->flush();
