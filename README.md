@@ -54,6 +54,21 @@ php bin/console app:user:promote email@exemple.com
 php bin/console app:user:promote email@exemple.com --revoke   # retirer le rôle
 ```
 
+## Tests de sécurité automatiques
+
+19 tests (`tests/Security/`) prouvent que les protections fonctionnent : accès par rôle,
+voter des réservations, jetons CSRF, XSS, injection SQL, mots de passe hachés, upload piégé, en-têtes HTTP.
+Ils utilisent une base séparée, `barbershop_test`, vidée avant chaque test.
+
+```bash
+# Une seule fois : créer la base de test (même DATABASE_URL que .env.local, dans .env.test.local)
+php bin/console doctrine:database:create --env=test
+php bin/console doctrine:schema:create --env=test
+
+# Lancer les tests
+php bin/phpunit
+```
+
 ## Mise en production
 
 Dans `.env.local` (ou dans les variables d'environnement de l'hébergeur) :

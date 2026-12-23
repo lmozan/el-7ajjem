@@ -103,6 +103,19 @@ Ajoutés à chaque réponse par `src/EventSubscriber/SecurityHeadersSubscriber.p
 - Correction : `composer update "symfony/*" "twig/*" --with-all-dependencies` → Symfony 7.4.27, Twig 3.32.1. `composer audit` : aucune faille.
 - À relancer avant chaque mise en ligne : une application sûre aujourd'hui peut devenir vulnérable demain sans changer une ligne de code.
 
+## 10. Preuves automatiques (tests)
+
+Chaque protection ci-dessus est vérifiée par un test dans `tests/Security/` (`php bin/phpunit`) :
+
+| Fichier | Ce qui est prouvé |
+|---|---|
+| `AccessControlTest` | visiteur redirigé vers la connexion ; client refusé (403) sur `/admin` ; un client ne peut ni voir ni annuler la réservation d'un autre ; id non numérique → 404 |
+| `CsrfTest` | annulation, changement de statut et suppression de client refusés sans jeton valide ; annulation acceptée avec le jeton de la page ; déconnexion par lien GET refusée (405) |
+| `InputSecurityTest` | un nom `<script>` est affiché échappé ; injections SQL dans les filtres sans effet ; mot de passe haché à l'inscription et jamais `ROLE_ADMIN` ; en-têtes CSP, X-Frame-Options, nosniff |
+| `ImageUploaderTest` | un script PHP envoyé comme « photo.jpg » est refusé ; une vraie image est renommée en UUID |
+
+Vérification de la vérification : en ajoutant `|raw` sur le nom d'un client, le test XSS échoue.
+
 ## Note sur l'environnement de développement
 
 En mode `dev`, la barre de debug Symfony ajoute ses propres nonces et `'unsafe-inline'` à la CSP (les navigateurs ignorent `'unsafe-inline'` dès qu'un nonce est présent). En **production**, la CSP est exactement celle définie dans `SecurityHeadersSubscriber`.
